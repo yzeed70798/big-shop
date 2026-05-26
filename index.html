@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SM KINGDOM | المتجر العملاق</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        
+        /* الأنيميشنات */
+        @keyframes borderFlow { 0% { border-color: #00d4ff; } 50% { border-color: #ff00ea; } 100% { border-color: #00d4ff; } }
+        @keyframes shake { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 20px; }
+        
+        .card { 
+            background: #111; padding: 20px; border-radius: 15px; border: 3px solid; 
+            animation: borderFlow 2s infinite, shake 5s infinite; text-align: center;
+        }
+
+        .card:hover { transform: translateY(-10px); background: #1a1a1a; }
+
+        button { 
+            background: linear-gradient(45deg, #00d4ff, #ff00ea); border: none; 
+            padding: 12px; width: 100%; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align:center; padding: 40px; color: #00d4ff;">SM KINGDOM - المتجر العالمي (100 اشتراك)</h1>
+
+<div class="grid" id="store-container"></div>
+
+<script>
+    const hook = "https://discord.com/api/webhooks/1508279331019952178/flKj3D94Oxty_hbT7RX_vzenMX8jfygyXGlNZTclhC9YdlbSMHf_es2qLpGUBbK8d5FL";
+    
+    // مصفوفة الـ 100 اشتراك
+    const items = [
+        "شاهد VIP", "نتفلكس بريميوم", "بي إن سبورت", "روبلوكس", "سوني بلس", "فيفا كوينز", "ببجي شدات", "فري فاير",
+        "يوتيوب بريميوم", "سبوتيفاي", "ديزني بلس", "أبل ميوزك", "أمازون برايم", "كرانشي رول", "ديسكورد نيترو", "تيك توك",
+        "تليجرام بريميوم", "تويتر بلو", "أدوبي", "كانفا", "لينكد إن", "أوفيس 365", "اشتراك IP TV", "شات جي بي تي بلس",
+        "بلايستيشن ناو", "إكس بوكس جيم باس", "نينتندو أونلاين", "أبل آركيد", "ستيم والت", "سناب شات بلس", "سيرفر خاص"
+    ];
+    
+    // تعبئة المصفوفة لـ 100 عنصر
+    for(let i = 1; i <= 69; i++) { items.push("اشتراك رقمي #" + i); }
+
+    const container = document.getElementById('store-container');
+    
+    items.forEach((item, index) => {
+        // توزيع الأسعار من 100 إلى 10 ريال
+        let price = (100 - (index % 90));
+        if(price < 10) price = 10;
+
+        container.innerHTML += `
+            <div class="card">
+                <h3>${item}</h3>
+                <p style="font-size: 1.2rem; color: #00d4ff;">السعر: ${price} ريال</p>
+                <button onclick="buy('${item}', ${price})">شراء الآن</button>
+            </div>
+        `;
+    });
+
+    function buy(item, price) {
+        const name = prompt("أدخل اسمك الكريم:");
+        if(name) {
+            fetch(hook, { 
+                method: "POST", 
+                headers: {"Content-Type": "application/json"}, 
+                body: JSON.stringify({ content: "📢 طلب جديد: " + item + "\nالسعر: " + price + " ريال\nبواسطة: " + name })
+            }).then(() => alert("تم طلب " + item + " بنجاح!"));
+        }
+    }
+</script>
+
+</body>
+</html>
